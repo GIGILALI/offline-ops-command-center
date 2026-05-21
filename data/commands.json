@@ -1,0 +1,947 @@
+[
+  {
+    "id": "huawei-ospf-peer",
+    "title": "查看 OSPF 邻居状态",
+    "command": "display ospf peer",
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "category": "Routing",
+    "purpose": "确认 OSPF 邻居是否到达 Full 状态。",
+    "description": "用于排查 OSPF 邻居异常、路由缺失、邻接反复震荡等问题。",
+    "parameters": [
+      "process-id 可指定 OSPF 进程",
+      "brief 可查看摘要"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令，可在业务时段执行。"
+    ],
+    "preChecks": [
+      "确认登录设备为目标路由器或三层交换机。"
+    ],
+    "rollback": [],
+    "tags": [
+      "ospf",
+      "邻居",
+      "路由",
+      "peer",
+      "full"
+    ],
+    "scenarios": [
+      "scenario-ospf-down"
+    ],
+    "weight": 95
+  },
+  {
+    "id": "h3c-ospf-peer",
+    "title": "查看 OSPF 邻居状态",
+    "command": "display ospf peer",
+    "vendor": "H3C",
+    "platform": "Comware",
+    "category": "Routing",
+    "purpose": "确认 H3C 设备 OSPF 邻居状态。",
+    "description": "适合检查邻居状态、接口、区域、DR/BDR 等信息。",
+    "parameters": [
+      "brief 显示简要邻居信息"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认当前视图支持 display 命令。"
+    ],
+    "rollback": [],
+    "tags": [
+      "ospf",
+      "邻居",
+      "路由",
+      "peer"
+    ],
+    "scenarios": [
+      "scenario-ospf-down"
+    ],
+    "weight": 92
+  },
+  {
+    "id": "cisco-ospf-neighbor",
+    "title": "查看 OSPF 邻居状态",
+    "command": "show ip ospf neighbor",
+    "vendor": "Cisco",
+    "platform": "IOS/IOS XE",
+    "category": "Routing",
+    "purpose": "确认 Cisco 设备 OSPF 邻居状态。",
+    "description": "用于查看邻居 ID、状态、Dead Time、邻接接口等。",
+    "parameters": [
+      "detail 查看详细邻居信息"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认处于特权模式。"
+    ],
+    "rollback": [],
+    "tags": [
+      "ospf",
+      "neighbor",
+      "路由",
+      "邻居"
+    ],
+    "scenarios": [
+      "scenario-ospf-down"
+    ],
+    "weight": 92
+  },
+  {
+    "id": "huawei-interface-brief",
+    "title": "查看接口摘要",
+    "command": "display interface brief",
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "category": "Interface",
+    "purpose": "快速查看接口物理和协议状态。",
+    "description": "适合链路中断、接口 down、错包增长等场景的第一步排查。",
+    "parameters": [
+      "main 查看主接口",
+      "include 可配合过滤输出"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认需要关注的接口名称。"
+    ],
+    "rollback": [],
+    "tags": [
+      "interface",
+      "接口",
+      "down",
+      "链路",
+      "brief"
+    ],
+    "scenarios": [
+      "scenario-interface-down"
+    ],
+    "weight": 100
+  },
+  {
+    "id": "h3c-interface-brief",
+    "title": "查看接口摘要",
+    "command": "display interface brief",
+    "vendor": "H3C",
+    "platform": "Comware",
+    "category": "Interface",
+    "purpose": "快速查看接口链路状态和协议状态。",
+    "description": "用于判断接口是否 up、是否有大量错误包或状态异常。",
+    "parameters": [
+      "down 查看 down 状态接口"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认端口所在设备。"
+    ],
+    "rollback": [],
+    "tags": [
+      "interface",
+      "接口",
+      "down",
+      "链路"
+    ],
+    "scenarios": [
+      "scenario-interface-down"
+    ],
+    "weight": 98
+  },
+  {
+    "id": "cisco-interface-status",
+    "title": "查看接口状态",
+    "command": "show interfaces status",
+    "vendor": "Cisco",
+    "platform": "IOS/IOS XE",
+    "category": "Interface",
+    "purpose": "查看端口状态、VLAN、速率和双工。",
+    "description": "适合接入端口故障、链路 down、协商异常等场景。",
+    "parameters": [
+      "err-disabled 查看被保护机制关闭的端口"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认处于特权模式。"
+    ],
+    "rollback": [],
+    "tags": [
+      "interface",
+      "status",
+      "接口",
+      "down",
+      "链路"
+    ],
+    "scenarios": [
+      "scenario-interface-down"
+    ],
+    "weight": 98
+  },
+  {
+    "id": "huawei-mac-address",
+    "title": "查看 MAC 地址表",
+    "command": "display mac-address",
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "category": "Switching",
+    "purpose": "定位终端 MAC 学习在哪个接口和 VLAN。",
+    "description": "用于二层环路、终端不通、MAC 漂移、接入定位等场景。",
+    "parameters": [
+      "vlan 指定 VLAN",
+      "dynamic 查看动态 MAC"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "准备目标 MAC 或 VLAN 信息。"
+    ],
+    "rollback": [],
+    "tags": [
+      "mac",
+      "二层",
+      "vlan",
+      "漂移",
+      "终端"
+    ],
+    "scenarios": [
+      "scenario-terminal-unreachable"
+    ],
+    "weight": 88
+  },
+  {
+    "id": "h3c-mac-address",
+    "title": "查看 MAC 地址表",
+    "command": "display mac-address",
+    "vendor": "H3C",
+    "platform": "Comware",
+    "category": "Switching",
+    "purpose": "查看 MAC 地址学习结果。",
+    "description": "用于确认终端是否被交换机学习到，以及学习接口是否正确。",
+    "parameters": [
+      "mac-address 指定 MAC",
+      "vlan 指定 VLAN"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "准备目标 MAC 地址。"
+    ],
+    "rollback": [],
+    "tags": [
+      "mac",
+      "二层",
+      "vlan",
+      "终端"
+    ],
+    "scenarios": [
+      "scenario-terminal-unreachable"
+    ],
+    "weight": 86
+  },
+  {
+    "id": "cisco-mac-table",
+    "title": "查看 MAC 地址表",
+    "command": "show mac address-table",
+    "vendor": "Cisco",
+    "platform": "IOS/IOS XE",
+    "category": "Switching",
+    "purpose": "查看 Cisco 交换机 MAC 学习表。",
+    "description": "用于定位终端接口、判断二层转发表是否正常。",
+    "parameters": [
+      "address 指定 MAC",
+      "vlan 指定 VLAN"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "准备目标 MAC 地址。"
+    ],
+    "rollback": [],
+    "tags": [
+      "mac",
+      "二层",
+      "vlan",
+      "终端"
+    ],
+    "scenarios": [
+      "scenario-terminal-unreachable"
+    ],
+    "weight": 86
+  },
+  {
+    "id": "huawei-save-config",
+    "title": "保存当前配置",
+    "command": "save",
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "category": "System",
+    "purpose": "将当前运行配置保存到启动配置。",
+    "description": "变更确认无误后保存配置，避免重启后丢失。",
+    "parameters": [
+      "force 可跳过交互确认，需谨慎"
+    ],
+    "risk": "medium",
+    "riskNotes": [
+      "会固化当前配置，若当前配置有误会增加回退难度。"
+    ],
+    "preChecks": [
+      "先执行 display current-configuration 查看关键配置",
+      "确认变更验证通过"
+    ],
+    "rollback": [
+      "如果保存前已有配置备份，使用备份配置恢复。"
+    ],
+    "tags": [
+      "save",
+      "保存",
+      "配置",
+      "变更"
+    ],
+    "scenarios": [
+      "scenario-change-rollback"
+    ],
+    "weight": 70
+  },
+  {
+    "id": "cisco-shutdown-interface",
+    "title": "关闭接口",
+    "command": "interface GigabitEthernet0/1\n shutdown",
+    "vendor": "Cisco",
+    "platform": "IOS/IOS XE",
+    "category": "Interface",
+    "purpose": "管理性关闭指定接口。",
+    "description": "用于隔离故障链路或下线端口。执行前必须确认端口业务影响。",
+    "parameters": [
+      "接口名需替换为实际接口"
+    ],
+    "risk": "high",
+    "riskNotes": [
+      "会中断该接口承载的业务。",
+      "如果是上联或聚合成员，可能造成范围性影响。"
+    ],
+    "preChecks": [
+      "确认接口用途和连接对象",
+      "确认维护窗口和回退路径",
+      "记录当前接口配置"
+    ],
+    "rollback": [
+      "interface GigabitEthernet0/1\n no shutdown"
+    ],
+    "tags": [
+      "shutdown",
+      "接口",
+      "隔离",
+      "高风险"
+    ],
+    "scenarios": [
+      "scenario-interface-down",
+      "scenario-change-rollback"
+    ],
+    "weight": 45
+  },
+  {
+    "id": "mysql-processlist",
+    "title": "MySQL 查看当前会话与阻塞",
+    "command": "SHOW FULL PROCESSLIST;\nSELECT * FROM sys.session WHERE command <> 'Sleep' ORDER BY time DESC LIMIT 20;",
+    "vendor": "MySQL",
+    "platform": "MySQL 5.7/8.0",
+    "category": "Database",
+    "purpose": "快速定位长事务、慢 SQL、锁等待和异常连接。",
+    "description": "适合业务响应变慢、连接数飙升、表锁或元数据锁等待等场景的第一步排查。",
+    "parameters": [
+      "需要 PROCESS 权限才能看到全部会话",
+      "sys.session 依赖 sys schema，部分精简安装可能不可用"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读查询，但在高并发实例上不要频繁刷新大结果集。"
+    ],
+    "preChecks": [
+      "确认连接到目标实例和正确端口",
+      "确认当前账号具备排障只读权限"
+    ],
+    "rollback": [],
+    "tags": [
+      "mysql",
+      "processlist",
+      "会话",
+      "阻塞",
+      "慢SQL",
+      "连接数"
+    ],
+    "scenarios": [
+      "scenario-db-slow-query",
+      "scenario-db-lock-wait"
+    ],
+    "weight": 99
+  },
+  {
+    "id": "mysql-innodb-status",
+    "title": "MySQL 查看 InnoDB 锁与事务状态",
+    "command": "SHOW ENGINE INNODB STATUS\\G",
+    "vendor": "MySQL",
+    "platform": "MySQL 5.7/8.0",
+    "category": "Database",
+    "purpose": "查看死锁记录、锁等待、事务列表、Buffer Pool 和 I/O 状态。",
+    "description": "用于分析 Lock wait timeout、Deadlock、长事务未提交、脏页刷盘压力等问题。",
+    "parameters": [
+      "LATEST DETECTED DEADLOCK 查看最近一次死锁",
+      "TRANSACTIONS 查看当前事务与锁等待"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令，输出较长，建议保存关键片段到故障记录。"
+    ],
+    "preChecks": [
+      "确认问题发生时间，便于判断死锁记录是否对应本次故障"
+    ],
+    "rollback": [],
+    "tags": [
+      "mysql",
+      "innodb",
+      "锁等待",
+      "死锁",
+      "事务",
+      "buffer pool"
+    ],
+    "scenarios": [
+      "scenario-db-lock-wait",
+      "scenario-db-slow-query"
+    ],
+    "weight": 97
+  },
+  {
+    "id": "mysql-slow-query-summary",
+    "title": "MySQL 查看慢查询配置与热点摘要",
+    "command": "SHOW VARIABLES LIKE 'slow_query_log%';\nSHOW VARIABLES LIKE 'long_query_time';\nSELECT digest_text, count_star, ROUND(avg_timer_wait/1000000000000, 3) AS avg_sec, ROUND(sum_timer_wait/1000000000000, 3) AS total_sec\nFROM performance_schema.events_statements_summary_by_digest\nORDER BY sum_timer_wait DESC\nLIMIT 10;",
+    "vendor": "MySQL",
+    "platform": "MySQL 5.7/8.0",
+    "category": "Performance",
+    "purpose": "确认慢查询开关和 Top SQL 指纹。",
+    "description": "适合 CPU 升高、接口超时、数据库响应变慢时快速筛选最消耗时间的 SQL 模式。",
+    "parameters": [
+      "performance_schema 需开启",
+      "avg_timer_wait 单位换算为秒"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读查询，避免在元数据压力极高时连续执行。"
+    ],
+    "preChecks": [
+      "确认 performance_schema 是否开启",
+      "优先在从库或低峰期做深入分析"
+    ],
+    "rollback": [],
+    "tags": [
+      "mysql",
+      "慢查询",
+      "performance_schema",
+      "SQL优化",
+      "性能"
+    ],
+    "scenarios": [
+      "scenario-db-slow-query"
+    ],
+    "weight": 96
+  },
+  {
+    "id": "mysql-replication-status",
+    "title": "MySQL 查看主从复制状态",
+    "command": "SHOW REPLICA STATUS\\G\n-- MySQL 5.7 兼容命令：SHOW SLAVE STATUS\\G",
+    "vendor": "MySQL",
+    "platform": "MySQL 5.7/8.0",
+    "category": "Replication",
+    "purpose": "查看复制线程、延迟、错误号和当前同步位点。",
+    "description": "用于排查主从延迟、复制中断、只读实例数据落后等问题。",
+    "parameters": [
+      "Replica_IO_Running / Replica_SQL_Running 应为 Yes",
+      "Seconds_Behind_Source 关注延迟趋势"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认当前连接的是从库/只读实例",
+      "记录 Last_IO_Error 和 Last_SQL_Error 原文"
+    ],
+    "rollback": [],
+    "tags": [
+      "mysql",
+      "复制",
+      "主从",
+      "延迟",
+      "replica",
+      "slave"
+    ],
+    "scenarios": [
+      "scenario-db-replication-lag"
+    ],
+    "weight": 98
+  },
+  {
+    "id": "mysql-backup-mysqldump",
+    "title": "MySQL 逻辑备份单库",
+    "command": "mysqldump --single-transaction --routines --triggers --events --set-gtid-purged=OFF -h <host> -P <port> -u <user> -p <database> > <database>_$(date +%F_%H%M).sql",
+    "vendor": "MySQL",
+    "platform": "MySQL Client",
+    "category": "Backup",
+    "purpose": "对 InnoDB 单库执行一致性逻辑备份。",
+    "description": "适合变更前备份、中小库迁移、对象级恢复准备。大库建议使用物理备份或云厂商快照。",
+    "parameters": [
+      "--single-transaction 适合 InnoDB 一致性备份",
+      "--routines/--triggers/--events 保留对象定义"
+    ],
+    "risk": "medium",
+    "riskNotes": [
+      "备份会增加源库 I/O 和网络压力；不要在业务高峰对大库直接导出。",
+      "命令包含账号参数时注意终端历史和审计脱敏。"
+    ],
+    "preChecks": [
+      "确认磁盘剩余空间大于预估备份体积",
+      "确认备份账号权限最小化",
+      "确认目标库字符集和 GTID 策略"
+    ],
+    "rollback": [
+      "使用备份文件恢复前，先在临时实例验证：mysql -h <host> -P <port> -u <user> -p <database> < <backup.sql>"
+    ],
+    "tags": [
+      "mysql",
+      "备份",
+      "mysqldump",
+      "逻辑备份",
+      "恢复",
+      "变更前"
+    ],
+    "scenarios": [
+      "scenario-db-backup-restore",
+      "scenario-change-rollback"
+    ],
+    "weight": 88
+  },
+  {
+    "id": "mysql-kill-session",
+    "title": "MySQL 终止异常会话",
+    "command": "KILL <process_id>;",
+    "vendor": "MySQL",
+    "platform": "MySQL 5.7/8.0",
+    "category": "Database",
+    "purpose": "终止确认无误的异常 SQL 或长时间阻塞会话。",
+    "description": "用于阻塞链已确认、业务方同意终止、且继续等待风险更高的场景。",
+    "parameters": [
+      "process_id 来自 SHOW FULL PROCESSLIST 的 Id 字段"
+    ],
+    "risk": "high",
+    "riskNotes": [
+      "会回滚该会话未提交事务，可能释放锁但也可能造成业务请求失败。",
+      "不要终止复制线程、备份线程或未确认来源的管理会话。"
+    ],
+    "preChecks": [
+      "确认会话 SQL、来源主机、用户和业务影响",
+      "保存 processlist 和锁等待证据",
+      "获得业务或值班负责人确认"
+    ],
+    "rollback": [
+      "KILL 无法原地回滚；如误杀导致业务失败，按应用重试或作业补偿流程处理。"
+    ],
+    "tags": [
+      "mysql",
+      "kill",
+      "阻塞",
+      "锁等待",
+      "长事务",
+      "高风险"
+    ],
+    "scenarios": [
+      "scenario-db-lock-wait"
+    ],
+    "weight": 65
+  },
+  {
+    "id": "postgres-activity-locks",
+    "title": "PostgreSQL 查看活跃会话与锁等待",
+    "command": "SELECT pid, usename, application_name, client_addr, state, wait_event_type, wait_event, now() - query_start AS running_for, left(query, 200) AS query\nFROM pg_stat_activity\nWHERE state <> 'idle'\nORDER BY query_start;\n\nSELECT blocked.pid AS blocked_pid, blocker.pid AS blocker_pid, blocked.query AS blocked_query, blocker.query AS blocker_query\nFROM pg_locks blocked_locks\nJOIN pg_stat_activity blocked ON blocked.pid = blocked_locks.pid\nJOIN pg_locks blocker_locks ON blocker_locks.locktype = blocked_locks.locktype AND blocker_locks.pid <> blocked_locks.pid\nJOIN pg_stat_activity blocker ON blocker.pid = blocker_locks.pid\nWHERE NOT blocked_locks.granted AND blocker_locks.granted;",
+    "vendor": "PostgreSQL",
+    "platform": "PostgreSQL 12+",
+    "category": "Database",
+    "purpose": "定位 PostgreSQL 活跃 SQL、等待事件和阻塞链。",
+    "description": "适合事务阻塞、DDL 卡住、连接堆积、接口响应慢等场景。",
+    "parameters": [
+      "pg_stat_activity 需要相应监控权限",
+      "running_for 可判断 SQL 或事务持续时长"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读查询；输出 SQL 可能包含敏感业务字段，转发前需脱敏。"
+    ],
+    "preChecks": [
+      "确认连接到目标 database",
+      "确认账号具备 pg_monitor 或等效权限"
+    ],
+    "rollback": [],
+    "tags": [
+      "postgresql",
+      "pg_stat_activity",
+      "锁等待",
+      "阻塞",
+      "会话",
+      "慢SQL"
+    ],
+    "scenarios": [
+      "scenario-db-lock-wait",
+      "scenario-db-slow-query"
+    ],
+    "weight": 98
+  },
+  {
+    "id": "postgres-replication-lag",
+    "title": "PostgreSQL 查看复制延迟",
+    "command": "SELECT application_name, client_addr, state, sync_state, write_lag, flush_lag, replay_lag, pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS replay_bytes_lag\nFROM pg_stat_replication;\n\nSELECT now() - pg_last_xact_replay_timestamp() AS replica_replay_delay;",
+    "vendor": "PostgreSQL",
+    "platform": "PostgreSQL 12+",
+    "category": "Replication",
+    "purpose": "查看流复制状态、延迟时间和 WAL 字节差距。",
+    "description": "用于只读库数据延迟、主备切换前检查、WAL 堆积排查。",
+    "parameters": [
+      "第一段在主库执行",
+      "第二段在备库执行"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读查询。"
+    ],
+    "preChecks": [
+      "确认当前实例角色是主库还是备库",
+      "同步延迟需结合业务写入峰值判断"
+    ],
+    "rollback": [],
+    "tags": [
+      "postgresql",
+      "复制",
+      "延迟",
+      "wal",
+      "replication",
+      "只读库"
+    ],
+    "scenarios": [
+      "scenario-db-replication-lag"
+    ],
+    "weight": 97
+  },
+  {
+    "id": "postgres-vacuum-bloat-check",
+    "title": "PostgreSQL 查看膨胀与 Vacuum 风险信号",
+    "command": "SELECT schemaname, relname, n_live_tup, n_dead_tup, last_autovacuum, last_autoanalyze\nFROM pg_stat_user_tables\nORDER BY n_dead_tup DESC\nLIMIT 20;\n\nSELECT datname, age(datfrozenxid) AS xid_age\nFROM pg_database\nORDER BY age(datfrozenxid) DESC;",
+    "vendor": "PostgreSQL",
+    "platform": "PostgreSQL 12+",
+    "category": "Performance",
+    "purpose": "识别死元组堆积、自动 vacuum 滞后和事务 ID 年龄风险。",
+    "description": "适合表膨胀、查询越来越慢、autovacuum 不及时、XID 年龄告警等场景。",
+    "parameters": [
+      "n_dead_tup 高代表需要进一步评估 vacuum",
+      "xid_age 接近阈值时必须优先处理"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读查询；真正执行 VACUUM FULL 会锁表，需单独评估。"
+    ],
+    "preChecks": [
+      "确认是否存在长期 idle in transaction 会阻碍 vacuum"
+    ],
+    "rollback": [],
+    "tags": [
+      "postgresql",
+      "vacuum",
+      "膨胀",
+      "死元组",
+      "xid",
+      "性能"
+    ],
+    "scenarios": [
+      "scenario-db-slow-query",
+      "scenario-db-disk-space"
+    ],
+    "weight": 90
+  },
+  {
+    "id": "postgres-backup-pgdump",
+    "title": "PostgreSQL 逻辑备份单库",
+    "command": "pg_dump -h <host> -p <port> -U <user> -F c -b -v -f <database>_$(date +%F_%H%M).dump <database>",
+    "vendor": "PostgreSQL",
+    "platform": "PostgreSQL Client",
+    "category": "Backup",
+    "purpose": "生成可选择性恢复的自定义格式逻辑备份。",
+    "description": "适合变更前备份、对象级迁移、恢复演练。大体量库建议配合物理备份或快照。",
+    "parameters": [
+      "-F c 使用 custom 格式，支持 pg_restore 并行恢复",
+      "-b 包含 large object"
+    ],
+    "risk": "medium",
+    "riskNotes": [
+      "备份期间会增加 I/O、CPU 和网络开销。",
+      "注意 .pgpass 或环境变量中的口令保护。"
+    ],
+    "preChecks": [
+      "确认备份目录空间",
+      "确认备份账号权限",
+      "记录 PostgreSQL 版本，恢复端版本不应低于备份端大版本"
+    ],
+    "rollback": [
+      "恢复验证：pg_restore -h <host> -p <port> -U <user> -d <target_database> -v <backup.dump>"
+    ],
+    "tags": [
+      "postgresql",
+      "pg_dump",
+      "备份",
+      "恢复",
+      "逻辑备份",
+      "变更前"
+    ],
+    "scenarios": [
+      "scenario-db-backup-restore",
+      "scenario-change-rollback"
+    ],
+    "weight": 88
+  },
+  {
+    "id": "postgres-terminate-backend",
+    "title": "PostgreSQL 终止异常后端进程",
+    "command": "SELECT pg_terminate_backend(<pid>);",
+    "vendor": "PostgreSQL",
+    "platform": "PostgreSQL 12+",
+    "category": "Database",
+    "purpose": "终止确认造成阻塞或资源异常的后端会话。",
+    "description": "用于阻塞链明确、业务确认可中断、且普通取消查询无效的场景。",
+    "parameters": [
+      "pid 来自 pg_stat_activity.pid",
+      "可先尝试 pg_cancel_backend(<pid>)"
+    ],
+    "risk": "high",
+    "riskNotes": [
+      "会中断该连接并回滚未提交事务。",
+      "不要终止 autovacuum、复制、备份和维护进程，除非已有明确处置方案。"
+    ],
+    "preChecks": [
+      "确认 pid、SQL、用户、客户端和事务时长",
+      "优先评估 pg_cancel_backend",
+      "保存阻塞证据并取得授权"
+    ],
+    "rollback": [
+      "无法原地回滚；按业务重试、补偿或作业重跑流程处理。"
+    ],
+    "tags": [
+      "postgresql",
+      "terminate",
+      "kill",
+      "锁等待",
+      "阻塞",
+      "高风险"
+    ],
+    "scenarios": [
+      "scenario-db-lock-wait"
+    ],
+    "weight": 64
+  },
+  {
+    "id": "redis-info-commandstats",
+    "title": "Redis 查看实例状态与命令热点",
+    "command": "redis-cli -h <host> -p <port> INFO stats\nredis-cli -h <host> -p <port> INFO commandstats\nredis-cli -h <host> -p <port> SLOWLOG GET 20",
+    "vendor": "Redis",
+    "platform": "Redis 5/6/7",
+    "category": "Performance",
+    "purpose": "查看 QPS、拒绝连接、慢日志和命令调用热点。",
+    "description": "适合缓存响应慢、CPU 高、慢命令、业务超时等问题初筛。",
+    "parameters": [
+      "INFO commandstats 查看命令累计耗时",
+      "SLOWLOG GET 20 查看最近慢命令"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令；SLOWLOG 可能包含 key 名，转发前需脱敏。"
+    ],
+    "preChecks": [
+      "确认连接目标实例，避免误连生产集群其他分片",
+      "如启用 ACL/TLS，使用受控方式传递认证信息"
+    ],
+    "rollback": [],
+    "tags": [
+      "redis",
+      "slowlog",
+      "info",
+      "慢命令",
+      "CPU",
+      "性能"
+    ],
+    "scenarios": [
+      "scenario-db-slow-query"
+    ],
+    "weight": 96
+  },
+  {
+    "id": "redis-memory-bigkeys",
+    "title": "Redis 发现大 Key 与内存水位",
+    "command": "redis-cli -h <host> -p <port> INFO memory\nredis-cli -h <host> -p <port> --bigkeys",
+    "vendor": "Redis",
+    "platform": "Redis 5/6/7",
+    "category": "Capacity",
+    "purpose": "检查内存使用、碎片率，并抽样发现大 Key。",
+    "description": "用于内存告警、淘汰频繁、fork 失败、持久化卡顿、大 Key 风险排查。",
+    "parameters": [
+      "--bigkeys 会遍历 keyspace，生产高峰慎用",
+      "mem_fragmentation_ratio 判断内存碎片趋势"
+    ],
+    "risk": "medium",
+    "riskNotes": [
+      "--bigkeys 使用 SCAN 但仍会带来额外负载；大实例建议低峰执行。"
+    ],
+    "preChecks": [
+      "确认实例是否为生产主库",
+      "确认业务低峰窗口",
+      "先查看 INFO memory 判断是否紧急"
+    ],
+    "rollback": [
+      "该命令不修改数据；如引发负载升高，立即停止扫描。"
+    ],
+    "tags": [
+      "redis",
+      "bigkeys",
+      "内存",
+      "容量",
+      "碎片率",
+      "淘汰"
+    ],
+    "scenarios": [
+      "scenario-db-disk-space"
+    ],
+    "weight": 92
+  },
+  {
+    "id": "redis-replication-status",
+    "title": "Redis 查看主从复制与哨兵状态",
+    "command": "redis-cli -h <host> -p <port> INFO replication\nredis-cli -h <sentinel_host> -p <sentinel_port> SENTINEL masters\nredis-cli -h <sentinel_host> -p <sentinel_port> SENTINEL slaves <master_name>",
+    "vendor": "Redis",
+    "platform": "Redis Sentinel/Standalone",
+    "category": "Replication",
+    "purpose": "确认 Redis 主从角色、复制偏移、链路状态和哨兵视图。",
+    "description": "用于主从延迟、故障切换异常、读到旧数据、哨兵误判等场景。",
+    "parameters": [
+      "master_link_status 应为 up",
+      "master_repl_offset 与 slave_repl_offset 差距代表偏移延迟"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令。"
+    ],
+    "preChecks": [
+      "确认连接的是数据节点还是哨兵节点",
+      "记录节点角色和 run_id"
+    ],
+    "rollback": [],
+    "tags": [
+      "redis",
+      "复制",
+      "sentinel",
+      "主从",
+      "延迟",
+      "故障切换"
+    ],
+    "scenarios": [
+      "scenario-db-replication-lag"
+    ],
+    "weight": 94
+  },
+  {
+    "id": "redis-backup-bgsave",
+    "title": "Redis 触发后台 RDB 备份",
+    "command": "redis-cli -h <host> -p <port> BGSAVE\nredis-cli -h <host> -p <port> LASTSAVE",
+    "vendor": "Redis",
+    "platform": "Redis 5/6/7",
+    "category": "Backup",
+    "purpose": "触发后台生成 RDB 快照并确认完成时间。",
+    "description": "适合变更前快照、迁移前导出、紧急备份。云托管实例优先使用控制台快照能力。",
+    "parameters": [
+      "BGSAVE 会 fork 子进程",
+      "LASTSAVE 返回最近成功保存时间戳"
+    ],
+    "risk": "medium",
+    "riskNotes": [
+      "大内存实例 fork 可能造成短时延迟尖刺或因内存不足失败。",
+      "不要在持久化/复制压力高峰频繁触发。"
+    ],
+    "preChecks": [
+      "确认 maxmemory、used_memory_rss 和系统可用内存",
+      "确认当前没有正在执行的 BGSAVE/AOF rewrite"
+    ],
+    "rollback": [
+      "该命令不修改数据；如延迟升高，等待子进程结束并暂停再次触发。"
+    ],
+    "tags": [
+      "redis",
+      "备份",
+      "bgsave",
+      "rdb",
+      "快照",
+      "变更前"
+    ],
+    "scenarios": [
+      "scenario-db-backup-restore",
+      "scenario-change-rollback"
+    ],
+    "weight": 86
+  },
+  {
+    "id": "linux-db-disk-usage",
+    "title": "Linux 查看数据库目录磁盘水位",
+    "command": "df -hT\ndu -h --max-depth=1 <data_dir> | sort -h\nfind <data_dir> -xdev -type f -size +1G -printf \"%s %p\\n\" | sort -n | tail -20",
+    "vendor": "MySQL",
+    "platform": "Linux",
+    "category": "Capacity",
+    "purpose": "定位数据库数据目录、日志目录的大文件和文件系统水位。",
+    "description": "适合磁盘告警、binlog/WAL 堆积、慢日志过大、备份文件残留等场景。",
+    "parameters": [
+      "<data_dir> 替换为 MySQL datadir、PostgreSQL PGDATA 或 Redis dir",
+      "-xdev 避免跨文件系统扫描"
+    ],
+    "risk": "low",
+    "riskNotes": [
+      "只读命令；du/find 在超大目录会产生额外 I/O，建议低峰或限范围执行。"
+    ],
+    "preChecks": [
+      "确认数据目录路径",
+      "确认当前命令不会扫描全盘或备份挂载目录"
+    ],
+    "rollback": [],
+    "tags": [
+      "linux",
+      "磁盘",
+      "容量",
+      "datadir",
+      "binlog",
+      "wal",
+      "日志"
+    ],
+    "scenarios": [
+      "scenario-db-disk-space"
+    ],
+    "weight": 91
+  }
+]

@@ -1,0 +1,343 @@
+[
+  {
+    "id": "tpl-huawei-access-vlan",
+    "title": "华为接入口 VLAN 配置",
+    "vendor": "Huawei",
+    "category": "Switching",
+    "description": "生成华为交换机接入口 VLAN 配置和回滚配置。",
+    "variables": [
+      {
+        "name": "interface",
+        "label": "接口",
+        "defaultValue": "GigabitEthernet0/0/1",
+        "required": true
+      },
+      {
+        "name": "vlan",
+        "label": "VLAN ID",
+        "defaultValue": "10",
+        "required": true
+      },
+      {
+        "name": "description",
+        "label": "描述",
+        "defaultValue": "USER_ACCESS",
+        "required": false
+      }
+    ],
+    "template": "system-view\ninterface {{interface}}\ndescription {{description}}\nport link-type access\nport default vlan {{vlan}}\nquit",
+    "rollbackTemplate": "system-view\ninterface {{interface}}\nundo description\nundo port default vlan\nquit",
+    "risk": "medium",
+    "riskNotes": [
+      "修改接入口 VLAN 会影响该端口终端连通性。"
+    ],
+    "tags": [
+      "vlan",
+      "access",
+      "接入口",
+      "华为"
+    ]
+  },
+  {
+    "id": "tpl-h3c-access-vlan",
+    "title": "H3C 接入口 VLAN 配置",
+    "vendor": "H3C",
+    "category": "Switching",
+    "description": "生成 H3C 交换机接入口 VLAN 配置和回滚配置。",
+    "variables": [
+      {
+        "name": "interface",
+        "label": "接口",
+        "defaultValue": "GigabitEthernet1/0/1",
+        "required": true
+      },
+      {
+        "name": "vlan",
+        "label": "VLAN ID",
+        "defaultValue": "10",
+        "required": true
+      },
+      {
+        "name": "description",
+        "label": "描述",
+        "defaultValue": "USER_ACCESS",
+        "required": false
+      }
+    ],
+    "template": "system-view\ninterface {{interface}}\ndescription {{description}}\nport link-type access\nport access vlan {{vlan}}\nquit",
+    "rollbackTemplate": "system-view\ninterface {{interface}}\nundo description\nundo port access vlan\nquit",
+    "risk": "medium",
+    "riskNotes": [
+      "修改端口 VLAN 可能导致终端网络中断。"
+    ],
+    "tags": [
+      "vlan",
+      "access",
+      "接入口",
+      "h3c"
+    ]
+  },
+  {
+    "id": "tpl-cisco-interface-shutdown",
+    "title": "Cisco 端口隔离与回滚",
+    "vendor": "Cisco",
+    "category": "Interface",
+    "description": "生成 Cisco 接口 shutdown 配置及 no shutdown 回滚命令。",
+    "variables": [
+      {
+        "name": "interface",
+        "label": "接口",
+        "defaultValue": "GigabitEthernet0/1",
+        "required": true
+      },
+      {
+        "name": "reason",
+        "label": "描述",
+        "defaultValue": "TEMP_ISOLATION",
+        "required": false
+      }
+    ],
+    "template": "configure terminal\ninterface {{interface}}\ndescription {{reason}}\nshutdown\nend",
+    "rollbackTemplate": "configure terminal\ninterface {{interface}}\nno shutdown\nend",
+    "risk": "high",
+    "riskNotes": [
+      "关闭接口会中断业务，执行前必须确认连接对象。"
+    ],
+    "tags": [
+      "shutdown",
+      "接口",
+      "隔离",
+      "cisco"
+    ]
+  },
+  {
+    "id": "tpl-mysql-readonly-healthcheck",
+    "title": "MySQL 只读健康检查 SQL",
+    "vendor": "MySQL",
+    "category": "Database",
+    "description": "生成 MySQL 实例巡检 SQL，覆盖版本、连接、慢查询、容量和 InnoDB 状态入口。",
+    "variables": [
+      {
+        "name": "schema",
+        "label": "业务库名",
+        "defaultValue": "app_db",
+        "required": true
+      }
+    ],
+    "template": "SELECT VERSION() AS version;\nSHOW GLOBAL STATUS LIKE 'Threads_connected';\nSHOW GLOBAL STATUS LIKE 'Max_used_connections';\nSHOW VARIABLES LIKE 'max_connections';\nSHOW VARIABLES LIKE 'long_query_time';\nSELECT table_schema, ROUND(SUM(data_length + index_length)/1024/1024, 2) AS size_mb\nFROM information_schema.tables\nWHERE table_schema = '{{schema}}'\nGROUP BY table_schema;\nSHOW ENGINE INNODB STATUS\\G",
+    "rollbackTemplate": "只读巡检模板，无需回滚。",
+    "risk": "low",
+    "riskNotes": [
+      "只读 SQL，输出可能包含对象名，外发前需脱敏。"
+    ],
+    "tags": [
+      "mysql",
+      "巡检",
+      "健康检查",
+      "只读",
+      "模板"
+    ]
+  },
+  {
+    "id": "tpl-mysql-safe-backup",
+    "title": "MySQL 变更前逻辑备份模板",
+    "vendor": "MySQL",
+    "category": "Backup",
+    "description": "生成 mysqldump 备份命令和恢复验证命令。",
+    "variables": [
+      {
+        "name": "host",
+        "label": "主机",
+        "defaultValue": "127.0.0.1",
+        "required": true
+      },
+      {
+        "name": "port",
+        "label": "端口",
+        "defaultValue": "3306",
+        "required": true
+      },
+      {
+        "name": "user",
+        "label": "用户",
+        "defaultValue": "backup_user",
+        "required": true
+      },
+      {
+        "name": "database",
+        "label": "库名",
+        "defaultValue": "app_db",
+        "required": true
+      },
+      {
+        "name": "backupFile",
+        "label": "备份文件",
+        "defaultValue": "app_db_backup.sql",
+        "required": true
+      }
+    ],
+    "template": "mysqldump --single-transaction --routines --triggers --events --set-gtid-purged=OFF -h {{host}} -P {{port}} -u {{user}} -p {{database}} > {{backupFile}}\nsha256sum {{backupFile}} > {{backupFile}}.sha256",
+    "rollbackTemplate": "mysql -h {{host}} -P {{port}} -u {{user}} -p {{database}} < {{backupFile}}",
+    "risk": "medium",
+    "riskNotes": [
+      "备份和恢复都需确认目标库，恢复会写入数据。",
+      "不要把明文密码写入命令或模板。"
+    ],
+    "tags": [
+      "mysql",
+      "备份",
+      "恢复",
+      "mysqldump",
+      "模板"
+    ]
+  },
+  {
+    "id": "tpl-postgres-lock-diagnosis",
+    "title": "PostgreSQL 锁等待诊断 SQL",
+    "vendor": "PostgreSQL",
+    "category": "Database",
+    "description": "生成 PostgreSQL 活跃会话和阻塞链诊断 SQL。",
+    "variables": [
+      {
+        "name": "minDuration",
+        "label": "最小时长",
+        "defaultValue": "5 minutes",
+        "required": true
+      }
+    ],
+    "template": "SELECT pid, usename, application_name, client_addr, state, wait_event_type, wait_event, now() - query_start AS running_for, left(query, 300) AS query\nFROM pg_stat_activity\nWHERE state <> 'idle' AND now() - query_start > interval '{{minDuration}}'\nORDER BY query_start;",
+    "rollbackTemplate": "只读诊断模板，无需回滚。",
+    "risk": "low",
+    "riskNotes": [
+      "SQL 文本可能包含业务敏感字段，转发前需脱敏。"
+    ],
+    "tags": [
+      "postgresql",
+      "锁等待",
+      "阻塞",
+      "诊断",
+      "模板"
+    ]
+  },
+  {
+    "id": "tpl-postgres-pgdump-backup",
+    "title": "PostgreSQL 逻辑备份模板",
+    "vendor": "PostgreSQL",
+    "category": "Backup",
+    "description": "生成 pg_dump 备份和 pg_restore 恢复验证命令。",
+    "variables": [
+      {
+        "name": "host",
+        "label": "主机",
+        "defaultValue": "127.0.0.1",
+        "required": true
+      },
+      {
+        "name": "port",
+        "label": "端口",
+        "defaultValue": "5432",
+        "required": true
+      },
+      {
+        "name": "user",
+        "label": "用户",
+        "defaultValue": "backup_user",
+        "required": true
+      },
+      {
+        "name": "database",
+        "label": "库名",
+        "defaultValue": "app_db",
+        "required": true
+      },
+      {
+        "name": "backupFile",
+        "label": "备份文件",
+        "defaultValue": "app_db_backup.dump",
+        "required": true
+      }
+    ],
+    "template": "pg_dump -h {{host}} -p {{port}} -U {{user}} -F c -b -v -f {{backupFile}} {{database}}\nsha256sum {{backupFile}} > {{backupFile}}.sha256",
+    "rollbackTemplate": "createdb -h {{host}} -p {{port}} -U {{user}} {{database}}_restore_check\npg_restore -h {{host}} -p {{port}} -U {{user}} -d {{database}}_restore_check -v {{backupFile}}",
+    "risk": "medium",
+    "riskNotes": [
+      "恢复会写入目标库；正式恢复前必须确认目标库名和覆盖范围。"
+    ],
+    "tags": [
+      "postgresql",
+      "备份",
+      "恢复",
+      "pg_dump",
+      "pg_restore",
+      "模板"
+    ]
+  },
+  {
+    "id": "tpl-redis-healthcheck",
+    "title": "Redis 只读健康检查命令",
+    "vendor": "Redis",
+    "category": "Performance",
+    "description": "生成 Redis 状态、内存、复制和慢日志检查命令。",
+    "variables": [
+      {
+        "name": "host",
+        "label": "主机",
+        "defaultValue": "127.0.0.1",
+        "required": true
+      },
+      {
+        "name": "port",
+        "label": "端口",
+        "defaultValue": "6379",
+        "required": true
+      }
+    ],
+    "template": "redis-cli -h {{host}} -p {{port}} PING\nredis-cli -h {{host}} -p {{port}} INFO memory\nredis-cli -h {{host}} -p {{port}} INFO stats\nredis-cli -h {{host}} -p {{port}} INFO replication\nredis-cli -h {{host}} -p {{port}} SLOWLOG GET 20",
+    "rollbackTemplate": "只读健康检查模板，无需回滚。",
+    "risk": "low",
+    "riskNotes": [
+      "慢日志和 INFO 输出可能包含实例信息，外发前需脱敏。"
+    ],
+    "tags": [
+      "redis",
+      "巡检",
+      "健康检查",
+      "slowlog",
+      "模板"
+    ]
+  },
+  {
+    "id": "tpl-redis-bgsave-backup",
+    "title": "Redis BGSAVE 备份模板",
+    "vendor": "Redis",
+    "category": "Backup",
+    "description": "生成 Redis 后台 RDB 快照触发和状态确认命令。",
+    "variables": [
+      {
+        "name": "host",
+        "label": "主机",
+        "defaultValue": "127.0.0.1",
+        "required": true
+      },
+      {
+        "name": "port",
+        "label": "端口",
+        "defaultValue": "6379",
+        "required": true
+      }
+    ],
+    "template": "redis-cli -h {{host}} -p {{port}} INFO persistence\nredis-cli -h {{host}} -p {{port}} BGSAVE\nredis-cli -h {{host}} -p {{port}} LASTSAVE\nredis-cli -h {{host}} -p {{port}} INFO persistence",
+    "rollbackTemplate": "BGSAVE 不修改数据；如触发后延迟升高，等待后台保存完成并暂停重复触发。",
+    "risk": "medium",
+    "riskNotes": [
+      "大内存实例 fork 可能导致延迟尖刺或失败，执行前确认内存余量。"
+    ],
+    "tags": [
+      "redis",
+      "bgsave",
+      "rdb",
+      "备份",
+      "模板"
+    ]
+  }
+]

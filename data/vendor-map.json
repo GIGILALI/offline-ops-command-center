@@ -1,0 +1,148 @@
+[
+  {
+    "id": "map-ospf-neighbor",
+    "intent": "查看 OSPF 邻居",
+    "category": "Routing",
+    "tags": [
+      "ospf",
+      "邻居",
+      "路由"
+    ],
+    "commands": {
+      "Huawei": [
+        "huawei-ospf-peer"
+      ],
+      "H3C": [
+        "h3c-ospf-peer"
+      ],
+      "Cisco": [
+        "cisco-ospf-neighbor"
+      ]
+    },
+    "notes": [
+      "重点关注邻居状态是否 Full，以及 Dead Time 是否持续刷新。"
+    ]
+  },
+  {
+    "id": "map-interface-status",
+    "intent": "查看接口状态",
+    "category": "Interface",
+    "tags": [
+      "接口",
+      "down",
+      "链路"
+    ],
+    "commands": {
+      "Huawei": [
+        "huawei-interface-brief"
+      ],
+      "H3C": [
+        "h3c-interface-brief"
+      ],
+      "Cisco": [
+        "cisco-interface-status"
+      ]
+    },
+    "notes": [
+      "不同厂商字段命名不同，但核心关注物理状态、协议状态、速率和双工。"
+    ]
+  },
+  {
+    "id": "map-mac-table",
+    "intent": "查看 MAC 地址表",
+    "category": "Switching",
+    "tags": [
+      "mac",
+      "vlan",
+      "二层"
+    ],
+    "commands": {
+      "Huawei": [
+        "huawei-mac-address"
+      ],
+      "H3C": [
+        "h3c-mac-address"
+      ],
+      "Cisco": [
+        "cisco-mac-table"
+      ]
+    },
+    "notes": [
+      "建议结合 VLAN 和目标 MAC 精确查询，避免输出过长。"
+    ]
+  },
+  {
+    "id": "map-db-active-sessions",
+    "intent": "查看数据库活跃会话与阻塞",
+    "category": "Database",
+    "tags": [
+      "数据库",
+      "会话",
+      "阻塞",
+      "锁等待"
+    ],
+    "commands": {
+      "MySQL": [
+        "mysql-processlist",
+        "mysql-innodb-status"
+      ],
+      "PostgreSQL": [
+        "postgres-activity-locks"
+      ],
+      "Redis": [
+        "redis-info-commandstats"
+      ]
+    },
+    "notes": [
+      "关系型数据库重点看事务、锁等待和 SQL 来源；Redis 重点看慢命令和命令耗时分布。"
+    ]
+  },
+  {
+    "id": "map-db-replication",
+    "intent": "查看数据库复制状态",
+    "category": "Replication",
+    "tags": [
+      "复制",
+      "主从",
+      "延迟"
+    ],
+    "commands": {
+      "MySQL": [
+        "mysql-replication-status"
+      ],
+      "PostgreSQL": [
+        "postgres-replication-lag"
+      ],
+      "Redis": [
+        "redis-replication-status"
+      ]
+    },
+    "notes": [
+      "不同数据库的延迟指标口径不同，需结合业务写入峰值和网络状态判断。"
+    ]
+  },
+  {
+    "id": "map-db-backup",
+    "intent": "变更前备份与恢复验证",
+    "category": "Backup",
+    "tags": [
+      "备份",
+      "恢复",
+      "变更前"
+    ],
+    "commands": {
+      "MySQL": [
+        "mysql-backup-mysqldump"
+      ],
+      "PostgreSQL": [
+        "postgres-backup-pgdump"
+      ],
+      "Redis": [
+        "redis-backup-bgsave"
+      ]
+    },
+    "notes": [
+      "生产大库优先使用物理备份、快照或托管备份；逻辑备份更适合中小库和对象级恢复。"
+    ]
+  }
+]

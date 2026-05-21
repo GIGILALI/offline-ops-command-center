@@ -1,0 +1,340 @@
+[
+  {
+    "id": "rec-ospf-neighbor",
+    "title": "OSPF 邻居异常推荐",
+    "keywords": [
+      "ospf",
+      "邻居",
+      "full",
+      "down",
+      "路由缺失",
+      "邻接",
+      "震荡"
+    ],
+    "vendors": [
+      "Huawei",
+      "H3C",
+      "Cisco"
+    ],
+    "deviceTypes": [
+      "Router",
+      "L3 Switch"
+    ],
+    "categories": [
+      "Routing"
+    ],
+    "scenarioIds": [
+      "scenario-ospf-down"
+    ],
+    "commandIds": [
+      "huawei-ospf-peer",
+      "h3c-ospf-peer",
+      "cisco-ospf-neighbor",
+      "huawei-interface-brief",
+      "h3c-interface-brief",
+      "cisco-interface-status"
+    ],
+    "priority": 40,
+    "reason": "OSPF 邻居异常通常先确认邻居状态，再检查承载接口状态。"
+  },
+  {
+    "id": "rec-interface-down",
+    "title": "接口 Down 推荐",
+    "keywords": [
+      "接口",
+      "interface",
+      "down",
+      "链路",
+      "物理",
+      "协议",
+      "错包",
+      "双工",
+      "速率"
+    ],
+    "vendors": [
+      "Huawei",
+      "H3C",
+      "Cisco"
+    ],
+    "deviceTypes": [
+      "Switch",
+      "Router"
+    ],
+    "categories": [
+      "Interface"
+    ],
+    "scenarioIds": [
+      "scenario-interface-down"
+    ],
+    "commandIds": [
+      "huawei-interface-brief",
+      "h3c-interface-brief",
+      "cisco-interface-status"
+    ],
+    "priority": 38,
+    "reason": "链路问题优先查看接口摘要，确认物理和协议状态。"
+  },
+  {
+    "id": "rec-terminal-mac",
+    "title": "终端不通推荐",
+    "keywords": [
+      "终端",
+      "mac",
+      "vlan",
+      "不通",
+      "接入",
+      "地址表",
+      "漂移"
+    ],
+    "vendors": [
+      "Huawei",
+      "H3C",
+      "Cisco"
+    ],
+    "deviceTypes": [
+      "Switch"
+    ],
+    "categories": [
+      "Switching"
+    ],
+    "scenarioIds": [
+      "scenario-terminal-unreachable"
+    ],
+    "commandIds": [
+      "huawei-mac-address",
+      "h3c-mac-address",
+      "cisco-mac-table",
+      "huawei-interface-brief",
+      "h3c-interface-brief",
+      "cisco-interface-status"
+    ],
+    "priority": 36,
+    "reason": "终端接入问题通常先查 MAC 学习位置，再核对接口和 VLAN。"
+  },
+  {
+    "id": "rec-change-risk",
+    "title": "变更风险与回滚推荐",
+    "keywords": [
+      "变更",
+      "回滚",
+      "保存",
+      "save",
+      "shutdown",
+      "隔离",
+      "风险"
+    ],
+    "vendors": [
+      "Huawei",
+      "Cisco"
+    ],
+    "deviceTypes": [
+      "Switch",
+      "Router",
+      "Firewall"
+    ],
+    "categories": [
+      "System",
+      "Interface"
+    ],
+    "scenarioIds": [
+      "scenario-change-rollback"
+    ],
+    "commandIds": [
+      "huawei-save-config",
+      "cisco-shutdown-interface"
+    ],
+    "priority": 30,
+    "reason": "变更操作需要同时准备保存策略、风险提示和回滚命令。"
+  },
+  {
+    "id": "rec-db-slow-query",
+    "title": "数据库慢查询与性能异常推荐",
+    "keywords": [
+      "数据库慢",
+      "慢查询",
+      "接口超时",
+      "CPU",
+      "连接数",
+      "processlist",
+      "slowlog",
+      "pg_stat_activity",
+      "响应慢"
+    ],
+    "vendors": [
+      "MySQL",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "categories": [
+      "Database",
+      "Performance"
+    ],
+    "scenarioIds": [
+      "scenario-db-slow-query"
+    ],
+    "commandIds": [
+      "mysql-processlist",
+      "mysql-slow-query-summary",
+      "postgres-activity-locks",
+      "redis-info-commandstats",
+      "redis-memory-bigkeys"
+    ],
+    "priority": 44,
+    "reason": "性能异常通常先看活跃会话、慢 SQL/慢命令和资源热点。"
+  },
+  {
+    "id": "rec-db-lock-wait",
+    "title": "数据库锁等待与事务阻塞推荐",
+    "keywords": [
+      "锁等待",
+      "阻塞",
+      "deadlock",
+      "Lock wait",
+      "事务",
+      "DDL卡住",
+      "kill",
+      "terminate"
+    ],
+    "vendors": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "deviceTypes": [
+      "Database"
+    ],
+    "categories": [
+      "Database"
+    ],
+    "scenarioIds": [
+      "scenario-db-lock-wait"
+    ],
+    "commandIds": [
+      "mysql-processlist",
+      "mysql-innodb-status",
+      "postgres-activity-locks",
+      "mysql-kill-session",
+      "postgres-terminate-backend"
+    ],
+    "priority": 43,
+    "reason": "锁等待处置要先定位阻塞链，终止会话必须经过确认。"
+  },
+  {
+    "id": "rec-db-replication-lag",
+    "title": "数据库复制延迟推荐",
+    "keywords": [
+      "主从延迟",
+      "复制延迟",
+      "replication",
+      "replica",
+      "slave",
+      "WAL",
+      "binlog",
+      "哨兵",
+      "只读库"
+    ],
+    "vendors": [
+      "MySQL",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "categories": [
+      "Replication"
+    ],
+    "scenarioIds": [
+      "scenario-db-replication-lag"
+    ],
+    "commandIds": [
+      "mysql-replication-status",
+      "postgres-replication-lag",
+      "redis-replication-status",
+      "linux-db-disk-usage"
+    ],
+    "priority": 41,
+    "reason": "复制问题需要同时看线程状态、错误信息、延迟指标和日志堆积。"
+  },
+  {
+    "id": "rec-db-backup-restore",
+    "title": "数据库备份恢复推荐",
+    "keywords": [
+      "备份",
+      "恢复",
+      "误删",
+      "mysqldump",
+      "pg_dump",
+      "bgsave",
+      "快照",
+      "变更前"
+    ],
+    "vendors": [
+      "MySQL",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "categories": [
+      "Backup"
+    ],
+    "scenarioIds": [
+      "scenario-db-backup-restore"
+    ],
+    "commandIds": [
+      "mysql-backup-mysqldump",
+      "postgres-backup-pgdump",
+      "redis-backup-bgsave",
+      "linux-db-disk-usage"
+    ],
+    "priority": 39,
+    "reason": "备份恢复要关注一致性、资源压力、文件校验和恢复演练。"
+  },
+  {
+    "id": "rec-db-capacity",
+    "title": "数据库容量告警推荐",
+    "keywords": [
+      "磁盘满",
+      "容量",
+      "内存",
+      "bigkey",
+      "binlog",
+      "wal",
+      "慢日志",
+      "备份残留",
+      "空间不足"
+    ],
+    "vendors": [
+      "MySQL",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "deviceTypes": [
+      "Database",
+      "Cache",
+      "Linux Server"
+    ],
+    "categories": [
+      "Capacity"
+    ],
+    "scenarioIds": [
+      "scenario-db-disk-space"
+    ],
+    "commandIds": [
+      "linux-db-disk-usage",
+      "redis-memory-bigkeys",
+      "postgres-vacuum-bloat-check",
+      "mysql-replication-status",
+      "postgres-replication-lag"
+    ],
+    "priority": 37,
+    "reason": "容量告警先定位增长来源，再判断是否由复制、日志或备份链路导致。"
+  }
+]

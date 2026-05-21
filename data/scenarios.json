@@ -1,0 +1,482 @@
+[
+  {
+    "id": "scenario-ospf-down",
+    "title": "OSPF 邻居不 Full",
+    "symptoms": [
+      "OSPF 邻居 Down",
+      "路由缺失",
+      "业务跨网段不通",
+      "邻接反复震荡"
+    ],
+    "category": "Routing",
+    "deviceTypes": [
+      "Router",
+      "L3 Switch"
+    ],
+    "tags": [
+      "ospf",
+      "路由",
+      "邻居",
+      "full"
+    ],
+    "steps": [
+      {
+        "title": "确认邻居状态",
+        "description": "先查看邻居是否停留在 Init、2-Way、ExStart 或 Down。",
+        "commandIds": [
+          "huawei-ospf-peer",
+          "h3c-ospf-peer",
+          "cisco-ospf-neighbor"
+        ]
+      },
+      {
+        "title": "检查接口状态",
+        "description": "邻居异常常由接口 down、MTU、链路质量或 VLAN 透传问题引起。",
+        "commandIds": [
+          "huawei-interface-brief",
+          "h3c-interface-brief",
+          "cisco-interface-status"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "调整 OSPF 参数前先确认两端配置一致。",
+      "避免在业务高峰重置 OSPF 进程。"
+    ],
+    "rollbackAdvice": [
+      "保留修改前接口和 OSPF 配置。",
+      "参数调整后若邻居仍异常，恢复原始 hello/dead/area 配置。"
+    ],
+    "recommendedCommandIds": [
+      "huawei-ospf-peer",
+      "h3c-ospf-peer",
+      "cisco-ospf-neighbor"
+    ]
+  },
+  {
+    "id": "scenario-interface-down",
+    "title": "接口 Down 或链路异常",
+    "symptoms": [
+      "接口物理 Down",
+      "协议 Down",
+      "错包增长",
+      "端口协商异常"
+    ],
+    "category": "Interface",
+    "deviceTypes": [
+      "Switch",
+      "Router"
+    ],
+    "tags": [
+      "interface",
+      "接口",
+      "down",
+      "链路"
+    ],
+    "steps": [
+      {
+        "title": "查看接口摘要",
+        "description": "确认物理状态、协议状态、速率和双工信息。",
+        "commandIds": [
+          "huawei-interface-brief",
+          "h3c-interface-brief",
+          "cisco-interface-status"
+        ]
+      },
+      {
+        "title": "确认是否需要隔离",
+        "description": "如果接口引发环路或大量错误包，可在维护窗口执行关闭接口操作。",
+        "commandIds": [
+          "cisco-shutdown-interface"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "关闭接口会造成业务中断。",
+      "调整速率双工前确认对端配置。"
+    ],
+    "rollbackAdvice": [
+      "记录接口原配置。",
+      "关闭接口后的回滚是恢复 no shutdown 或撤销 shutdown。"
+    ],
+    "recommendedCommandIds": [
+      "huawei-interface-brief",
+      "h3c-interface-brief",
+      "cisco-interface-status"
+    ]
+  },
+  {
+    "id": "scenario-terminal-unreachable",
+    "title": "终端不通或接入定位",
+    "symptoms": [
+      "终端无法访问网关",
+      "找不到终端端口",
+      "MAC 漂移",
+      "VLAN 不通"
+    ],
+    "category": "Switching",
+    "deviceTypes": [
+      "Switch"
+    ],
+    "tags": [
+      "mac",
+      "vlan",
+      "终端",
+      "二层"
+    ],
+    "steps": [
+      {
+        "title": "定位 MAC 学习接口",
+        "description": "根据终端 MAC 查找学习端口和 VLAN。",
+        "commandIds": [
+          "huawei-mac-address",
+          "h3c-mac-address",
+          "cisco-mac-table"
+        ]
+      },
+      {
+        "title": "确认接入接口状态",
+        "description": "检查接口是否 up、VLAN 是否正确、是否存在错误包。",
+        "commandIds": [
+          "huawei-interface-brief",
+          "h3c-interface-brief",
+          "cisco-interface-status"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "不要直接清空全局 MAC 表，可能引发短暂泛洪。"
+    ],
+    "rollbackAdvice": [
+      "涉及 VLAN 或端口配置修改时，先记录原配置。"
+    ],
+    "recommendedCommandIds": [
+      "huawei-mac-address",
+      "h3c-mac-address",
+      "cisco-mac-table"
+    ]
+  },
+  {
+    "id": "scenario-change-rollback",
+    "title": "配置变更与回滚准备",
+    "symptoms": [
+      "计划变更",
+      "需要保存配置",
+      "需要准备回滚命令"
+    ],
+    "category": "System",
+    "deviceTypes": [
+      "Switch",
+      "Router",
+      "Firewall"
+    ],
+    "tags": [
+      "变更",
+      "回滚",
+      "保存",
+      "风险"
+    ],
+    "steps": [
+      {
+        "title": "保存前确认",
+        "description": "保存前确认当前配置和变更验证结果。",
+        "commandIds": [
+          "huawei-save-config"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "保存配置会固化当前状态。",
+      "高风险操作必须有回滚命令和维护窗口。"
+    ],
+    "rollbackAdvice": [
+      "保存前导出当前配置。",
+      "模板生成的回滚片段应与变更单一起保存。"
+    ],
+    "recommendedCommandIds": [
+      "huawei-save-config"
+    ]
+  },
+  {
+    "id": "scenario-db-slow-query",
+    "title": "数据库响应慢或慢查询突增",
+    "symptoms": [
+      "接口超时",
+      "数据库 CPU 升高",
+      "慢查询增多",
+      "连接堆积",
+      "缓存响应慢"
+    ],
+    "category": "Performance",
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "tags": [
+      "数据库",
+      "慢查询",
+      "性能",
+      "CPU",
+      "连接数"
+    ],
+    "steps": [
+      {
+        "title": "确认活跃会话和热点 SQL",
+        "description": "先定位当前最耗时的 SQL、等待事件或慢命令，避免盲目重启服务。",
+        "commandIds": [
+          "mysql-processlist",
+          "mysql-slow-query-summary",
+          "postgres-activity-locks",
+          "redis-info-commandstats"
+        ]
+      },
+      {
+        "title": "判断锁等待或容量压力",
+        "description": "慢查询常被锁等待、表膨胀、大 Key 或磁盘水位进一步放大。",
+        "commandIds": [
+          "mysql-innodb-status",
+          "postgres-vacuum-bloat-check",
+          "redis-memory-bigkeys",
+          "linux-db-disk-usage"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "不要在未确认瓶颈前重启数据库，重启可能放大恢复时间。",
+      "涉及执行计划、索引和参数修改时应先在测试或只读副本验证。"
+    ],
+    "rollbackAdvice": [
+      "保留慢 SQL、时间窗口、执行计划和资源曲线。",
+      "参数变更必须记录原值和回滚命令。"
+    ],
+    "recommendedCommandIds": [
+      "mysql-processlist",
+      "mysql-slow-query-summary",
+      "postgres-activity-locks",
+      "redis-info-commandstats"
+    ]
+  },
+  {
+    "id": "scenario-db-lock-wait",
+    "title": "数据库锁等待或事务阻塞",
+    "symptoms": [
+      "Lock wait timeout",
+      "Deadlock",
+      "DDL 卡住",
+      "事务长时间未提交",
+      "连接数打满"
+    ],
+    "category": "Database",
+    "deviceTypes": [
+      "Database"
+    ],
+    "tags": [
+      "锁等待",
+      "死锁",
+      "事务",
+      "阻塞",
+      "kill"
+    ],
+    "steps": [
+      {
+        "title": "定位阻塞链",
+        "description": "先确认谁被阻塞、谁持有锁、事务持续多久以及 SQL 来源。",
+        "commandIds": [
+          "mysql-processlist",
+          "mysql-innodb-status",
+          "postgres-activity-locks"
+        ]
+      },
+      {
+        "title": "授权后处置异常会话",
+        "description": "只有在业务确认且证据完整时，才终止明确异常的会话。",
+        "commandIds": [
+          "mysql-kill-session",
+          "postgres-terminate-backend"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "终止会话会回滚事务，可能造成业务请求失败或作业重跑。",
+      "不要误杀复制、备份、vacuum 或平台维护进程。"
+    ],
+    "rollbackAdvice": [
+      "终止前保存会话、锁等待和业务确认记录。",
+      "误杀后按业务补偿、重试或数据校验流程处理。"
+    ],
+    "recommendedCommandIds": [
+      "mysql-processlist",
+      "mysql-innodb-status",
+      "postgres-activity-locks"
+    ]
+  },
+  {
+    "id": "scenario-db-replication-lag",
+    "title": "数据库复制延迟或同步中断",
+    "symptoms": [
+      "主从延迟",
+      "只读库数据旧",
+      "复制线程停止",
+      "WAL/binlog 堆积",
+      "Redis 主从链路异常"
+    ],
+    "category": "Replication",
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "tags": [
+      "复制",
+      "延迟",
+      "主从",
+      "binlog",
+      "wal",
+      "sentinel"
+    ],
+    "steps": [
+      {
+        "title": "确认复制状态和错误",
+        "description": "分别检查 MySQL、PostgreSQL、Redis 的复制线程、延迟指标和错误信息。",
+        "commandIds": [
+          "mysql-replication-status",
+          "postgres-replication-lag",
+          "redis-replication-status"
+        ]
+      },
+      {
+        "title": "排查容量和日志堆积",
+        "description": "复制延迟常与磁盘、WAL/binlog 堆积或下游回放速度有关。",
+        "commandIds": [
+          "linux-db-disk-usage",
+          "postgres-vacuum-bloat-check"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "不要直接跳过复制错误或重建复制，除非已完成数据一致性评估。",
+      "主备切换前必须确认最新写入和业务读写路径。"
+    ],
+    "rollbackAdvice": [
+      "记录复制位点、错误号、WAL/binlog 文件名和延迟曲线。",
+      "修复失败时按既定主从重建或回切流程执行。"
+    ],
+    "recommendedCommandIds": [
+      "mysql-replication-status",
+      "postgres-replication-lag",
+      "redis-replication-status"
+    ]
+  },
+  {
+    "id": "scenario-db-backup-restore",
+    "title": "数据库备份恢复与变更前保护",
+    "symptoms": [
+      "变更前备份",
+      "需要恢复演练",
+      "误删恢复",
+      "迁移导出",
+      "快照校验"
+    ],
+    "category": "Backup",
+    "deviceTypes": [
+      "Database",
+      "Cache"
+    ],
+    "tags": [
+      "备份",
+      "恢复",
+      "mysqldump",
+      "pg_dump",
+      "bgsave",
+      "变更前"
+    ],
+    "steps": [
+      {
+        "title": "选择合适备份方式",
+        "description": "小体量或对象级恢复可用逻辑备份，大体量生产库优先物理备份、快照或托管备份。",
+        "commandIds": [
+          "mysql-backup-mysqldump",
+          "postgres-backup-pgdump",
+          "redis-backup-bgsave"
+        ]
+      },
+      {
+        "title": "验证恢复可用性",
+        "description": "备份完成后至少在临时实例做恢复验证，并记录备份文件、校验值和保留周期。",
+        "commandIds": [
+          "linux-db-disk-usage"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "备份会带来 I/O、CPU、网络和磁盘压力。",
+      "备份文件可能包含敏感数据，必须控制权限和传输范围。"
+    ],
+    "rollbackAdvice": [
+      "变更失败时优先按对象级恢复或时间点恢复方案操作。",
+      "恢复前确认目标库、库名和覆盖范围，避免二次事故。"
+    ],
+    "recommendedCommandIds": [
+      "mysql-backup-mysqldump",
+      "postgres-backup-pgdump",
+      "redis-backup-bgsave"
+    ]
+  },
+  {
+    "id": "scenario-db-disk-space",
+    "title": "数据库磁盘或内存容量告警",
+    "symptoms": [
+      "磁盘使用率高",
+      "binlog/WAL 堆积",
+      "Redis 内存告警",
+      "慢日志过大",
+      "备份文件残留"
+    ],
+    "category": "Capacity",
+    "deviceTypes": [
+      "Database",
+      "Cache",
+      "Linux Server"
+    ],
+    "tags": [
+      "容量",
+      "磁盘",
+      "内存",
+      "binlog",
+      "wal",
+      "bigkey"
+    ],
+    "steps": [
+      {
+        "title": "确认容量水位和增长来源",
+        "description": "先看文件系统、数据目录、日志目录、Redis 内存和大 Key 分布。",
+        "commandIds": [
+          "linux-db-disk-usage",
+          "redis-memory-bigkeys",
+          "postgres-vacuum-bloat-check"
+        ]
+      },
+      {
+        "title": "关联复制与备份状态",
+        "description": "日志堆积常由复制异常、备份失败或归档链路异常导致。",
+        "commandIds": [
+          "mysql-replication-status",
+          "postgres-replication-lag",
+          "redis-replication-status"
+        ]
+      }
+    ],
+    "riskNotes": [
+      "不要直接删除数据库数据文件、binlog、WAL 或 Redis 持久化文件。",
+      "清理前必须确认保留策略、复制位点和恢复需求。"
+    ],
+    "rollbackAdvice": [
+      "清理动作前记录文件列表和保留策略。",
+      "优先扩容或迁移冷备份文件，危险删除需变更审批。"
+    ],
+    "recommendedCommandIds": [
+      "linux-db-disk-usage",
+      "redis-memory-bigkeys",
+      "postgres-vacuum-bloat-check"
+    ]
+  }
+]
